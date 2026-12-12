@@ -1,0 +1,7 @@
+# Tested with: Python 3.13, streamlit 1.68, plotly 7.2, numpy 2.5, scipy 1.18, pandas 3.0, matplotlib 3.11
+streamlit>=1.50
+plotly>=5.20
+numpy>=2.0
+scipy>=1.11
+pandas>=2.1
+matplotlib>=3.8

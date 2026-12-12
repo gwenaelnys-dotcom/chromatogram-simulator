@@ -1,0 +1,326 @@
+==============================================================================
+SCIENTIFIC VALIDATION REPORT - Chromatogram Simulator and Integration Explorer
+Created (UTC): 2026-12-11T06:42:11+00:00
+Software: python 3.13.18, numpy 2.5.3, scipy 1.18.1, pandas 3.0.5, platform Linux-6.18.44-fc-v1523-x86_64-with-glibc2.39, streamlit 1.68.0, plotly 7.2.0
+==============================================================================
+
+Case: 1. Two clearly separated Gaussian peaks
+  P1 50 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 3.000 -> Valley; dropline 5.2548 min; integrated P1 50.0000 %; bias -0.0000 pp; P1→P2 0.0000 %, P2→P1 0.0000 %
+  [PASS] 1. Two clearly separated Gaussian peaks: Peak 1 generated area (window) = analytical  (rel. err 2.8e-16)
+  [PASS] 1. Two clearly separated Gaussian peaks: Peak 2 generated area (window) = analytical  (rel. err 2.8e-16)
+  [PASS] 1. Two clearly separated Gaussian peaks: actual Rs (half-height & tangent) = nominal  (nominal 3.0000, half-height 3.00000, tangent 3.00003)
+  [PASS] 1. Two clearly separated Gaussian peaks: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 1. Two clearly separated Gaussian peaks: integrated areas = exact erf integrals  (dI1 -1.34e-06, dI2 -1.56e-06 mAU·min)
+  [PASS] 1. Two clearly separated Gaussian peaks: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.000000, gained2 0.000000, exact 0.000000)
+  [PASS] 1. Two clearly separated Gaussian peaks: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 1. Two clearly separated Gaussian peaks: scipy.signal.find_peaks finds 2 maxima  (2 maxima)
+  [PASS] 1. Two clearly separated Gaussian peaks: dropline at the valley minimum  (dropline 5.25480, argmin 5.25400 (baseline-resolved))
+  [PASS] 1: valley integration, negligible bias  (bias -3.42e-05 pp)
+
+Case: 2. Two peaks with a distinct valley
+  P1 30 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 1.000 -> Valley; dropline 5.0729 min; integrated P1 29.4940 %; bias +0.5060 pp; P1→P2 1.2912 %, P2→P1 0.7855 %
+  [PASS] 2. Two peaks with a distinct valley: Peak 1 generated area (window) = analytical  (rel. err 2.4e-16)
+  [PASS] 2. Two peaks with a distinct valley: Peak 2 generated area (window) = analytical  (rel. err 2.0e-16)
+  [PASS] 2. Two peaks with a distinct valley: actual Rs (half-height & tangent) = nominal  (nominal 1.0000, half-height 1.00000, tangent 1.00001)
+  [PASS] 2. Two peaks with a distinct valley: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 2. Two peaks with a distinct valley: integrated areas = exact erf integrals  (dI1 -4.99e-06, dI2 1.09e-06 mAU·min)
+  [PASS] 2. Two peaks with a distinct valley: area lost by P1 = area gained by P2 (exact erf)  (lost1 1.291168, gained2 1.291168, exact 1.290297)
+  [PASS] 2. Two peaks with a distinct valley: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 2. Two peaks with a distinct valley: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.5057, bias1 +0.5060 pp)
+  [PASS] 2. Two peaks with a distinct valley: scipy.signal.find_peaks finds 2 maxima  (2 maxima)
+  [PASS] 2. Two peaks with a distinct valley: dropline at the valley minimum  (dropline 5.07290, argmin 5.07200)
+  [PASS] 2: valley integration with a dip > 10 %  (dip 59.9 %)
+
+Case: 3. Overlapping peaks with a shoulder and no valley
+  P1 10 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 0.800 -> Shoulder; dropline 5.0108 min; integrated P1 6.1515 %; bias +3.8485 pp; P1→P2 3.9934 %, P2→P1 0.1456 %
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: Peak 2 generated area (window) = analytical  (rel. err 3.2e-16)
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: actual Rs (half-height & tangent) = nominal  (nominal 0.8000, half-height 0.80000, tangent 0.80001)
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: integrated areas = exact erf integrals  (dI1 7.17e-05, dI2 -7.64e-05 mAU·min)
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: area lost by P1 = area gained by P2 (exact erf)  (lost1 3.993388, gained2 3.993388, exact 3.993207)
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +3.8478, bias1 +3.8485 pp)
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: no valley (single maximum, scipy.signal.find_peaks)  (1 maxima)
+  [PASS] 3. Overlapping peaks with a shoulder and no valley: dropline at a local minimum of |slope| (independent np.gradient)  (|d1| at dropline 224.295 mAU/min)
+  [PASS] 3: shoulder integration
+
+Case: 4a. Equal peaks, Rs 0.4
+  P1 50 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 0.400 -> Non-integrable; dropline nan min; integrated P1 nan %; bias +nan pp; P1→P2 nan %, P2→P1 nan %
+  [PASS] 4a. Equal peaks, Rs 0.4: Peak 1 generated area (window) = analytical  (rel. err 2.8e-16)
+  [PASS] 4a. Equal peaks, Rs 0.4: Peak 2 generated area (window) = analytical  (rel. err 2.8e-16)
+  [PASS] 4a. Equal peaks, Rs 0.4: actual Rs (half-height & tangent) = nominal  (nominal 0.4000, half-height 0.40000, tangent 0.40000)
+  [PASS] 4a. Equal peaks, Rs 0.4: classified non-integrable, no result forced
+
+Case: 4b. 2 % peak, Rs 0.5
+  P1 2 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 0.500 -> Non-integrable; dropline nan min; integrated P1 nan %; bias +nan pp; P1→P2 nan %, P2→P1 nan %
+  [PASS] 4b. 2 % peak, Rs 0.5: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 4b. 2 % peak, Rs 0.5: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 4b. 2 % peak, Rs 0.5: actual Rs (half-height & tangent) = nominal  (nominal 0.5000, half-height 0.50000, tangent 0.50000)
+  [PASS] 4b. 2 % peak, Rs 0.5: classified non-integrable, no result forced
+
+Case: 4c. Single peak (P1 = 0 %)
+  P1 0 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 1.500 -> Non-integrable; dropline nan min; integrated P1 nan %; bias +nan pp; P1→P2 nan %, P2→P1 nan %
+  [PASS] 4c. Single peak (P1 = 0 %): Peak 2 generated area (window) = analytical  (rel. err 1.4e-16)
+  [PASS] 4c. Single peak (P1 = 0 %): classified non-integrable, no result forced
+
+Case: 5. Strongly unequal areas P1 1 %, Rs 1.5
+  P1 1 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 1.500 -> Valley; dropline 5.0907 min; integrated P1 0.9881 %; bias +0.0119 pp; P1→P2 0.0164 %, P2→P1 0.0055 %
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: Peak 2 generated area (window) = analytical  (rel. err 1.4e-16)
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: actual Rs (half-height & tangent) = nominal  (nominal 1.5000, half-height 1.50000, tangent 1.50000)
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: integrated areas = exact erf integrals  (dI1 -2.34e-06, dI2 -2.60e-06 mAU·min)
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.016382, gained2 0.016382, exact 0.016366)
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.0109, bias1 +0.0119 pp)
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: scipy.signal.find_peaks finds 2 maxima  (2 maxima)
+  [PASS] 5. Strongly unequal areas P1 1 %, Rs 1.5: dropline at the valley minimum  (dropline 5.09068, argmin 5.09000)
+  [PASS] 5 (1 %): integrated
+
+Case: 5. Strongly unequal areas P1 0.5 %, Rs 2.0
+  P1 0.5 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 2.000 -> Valley; dropline 5.1399 min; integrated P1 0.4987 %; bias +0.0013 pp; P1→P2 0.0002 %, P2→P1 0.0001 %
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: Peak 1 generated area (window) = analytical  (rel. err 2.2e-16)
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: actual Rs (half-height & tangent) = nominal  (nominal 2.0000, half-height 2.00000, tangent 2.00002)
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: I1 + I2 = cluster area  (|diff| 1.4e-14)
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: integrated areas = exact erf integrals  (dI1 -1.91e-06, dI2 -3.15e-06 mAU·min)
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.000247, gained2 0.000247, exact 0.000247)
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: scipy.signal.find_peaks finds 2 maxima  (2 maxima)
+  [PASS] 5. Strongly unequal areas P1 0.5 %, Rs 2.0: dropline at the valley minimum  (dropline 5.13989, argmin 5.14000)
+  [PASS] 5 (0.5 %): integrated
+
+Case: 5. Strongly unequal areas P1 99 %, Rs 1.5
+  P1 99 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 1.500 -> Valley; dropline 5.1641 min; integrated P1 99.0120 %; bias -0.0120 pp; P1→P2 0.0055 %, P2→P1 0.0164 %
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: Peak 2 generated area (window) = analytical  (rel. err 2.2e-16)
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: actual Rs (half-height & tangent) = nominal  (nominal 1.5000, half-height 1.50000, tangent 1.50000)
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: integrated areas = exact erf integrals  (dI1 -2.84e-06, dI2 -2.00e-06 mAU·min)
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.005517, gained2 0.005517, exact 0.005501)
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: scipy.signal.find_peaks finds 2 maxima  (2 maxima)
+  [PASS] 5. Strongly unequal areas P1 99 %, Rs 1.5: dropline at the valley minimum  (dropline 5.16413, argmin 5.16400)
+  [PASS] 5 (99 %): integrated
+
+Case: 6a. Different widths (P2 = 3 × P1), Rs 1.5
+  P1 20 %, As2 1, FWHM 0.08/0.24 min, nominal Rs 1.500 -> Valley; dropline 5.1092 min; integrated P1 20.1226 %; bias -0.1226 pp; P1→P2 0.0132 %, P2→P1 0.1360 %
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: Peak 2 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: actual Rs (half-height & tangent) = nominal  (nominal 1.5000, half-height 1.50000, tangent 1.50000)
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: integrated areas = exact erf integrals  (dI1 -3.49e-06, dI2 6.24e-07 mAU·min)
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.013182, gained2 0.013182, exact 0.013140)
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer -0.1229, bias1 -0.1226 pp)
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: scipy.signal.find_peaks finds 2 maxima  (2 maxima)
+  [PASS] 6a. Different widths (P2 = 3 × P1), Rs 1.5: dropline at the valley minimum  (dropline 5.10915, argmin 5.11000)
+
+Case: 6b. Different widths (P1 = 2.5 × P2), Rs 1.2
+  P1 20 %, As2 1, FWHM 0.25/0.1 min, nominal Rs 1.200 -> Valley; dropline 5.2127 min; integrated P1 19.5748 %; bias +0.4252 pp; P1→P2 0.4516 %, P2→P1 0.0278 %
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20000)
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: integrated areas = exact erf integrals  (dI1 -1.66e-06, dI2 -1.48e-06 mAU·min)
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.451641, gained2 0.451641, exact 0.451578)
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.4238, bias1 +0.4252 pp)
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: scipy.signal.find_peaks finds 2 maxima  (2 maxima)
+  [PASS] 6b. Different widths (P1 = 2.5 × P2), Rs 1.2: dropline at the valley minimum  (dropline 5.21267, argmin 5.21200)
+
+Case: 7. Peak 2 symmetry 0.7 - 1.4 (P1 10 %, Rs 1.2)
+  As2 0.7: measured As 0.70000, b/a 0.40000; Valley; bias +0.6408 pp
+  [PASS] 7: As2 0.7 measured on profile (5 % height)
+  [PASS] 7 As2 0.7: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 7 As2 0.7: Peak 2 generated area (window) = analytical  (rel. err 5.6e-07)
+  [PASS] 7 As2 0.7: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20001)
+  [PASS] 7 As2 0.7: I1 + I2 = cluster area  (|diff| 1.4e-14)
+  [PASS] 7 As2 0.7: integrated areas = exact erf integrals  (dI1 -2.00e-06, dI2 4.51e-05 mAU·min)
+  [PASS] 7 As2 0.7: area lost by P1 = area gained by P2 (exact erf)  (lost1 1.294894, gained2 1.294894, exact 1.294454)
+  [PASS] 7 As2 0.7: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 7 As2 0.7: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.6401, bias1 +0.6408 pp)
+  As2 0.8: measured As 0.80000, b/a 0.60000; Valley; bias +0.3669 pp
+  [PASS] 7: As2 0.8 measured on profile (5 % height)
+  [PASS] 7 As2 0.8: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 7 As2 0.8: Peak 2 generated area (window) = analytical  (rel. err 2.5e-07)
+  [PASS] 7 As2 0.8: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20000)
+  [PASS] 7 As2 0.8: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 7 As2 0.8: integrated areas = exact erf integrals  (dI1 -4.87e-06, dI2 2.17e-05 mAU·min)
+  [PASS] 7 As2 0.8: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.762406, gained2 0.762406, exact 0.762026)
+  [PASS] 7 As2 0.8: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 7 As2 0.8: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.3662, bias1 +0.3669 pp)
+  As2 0.9: measured As 0.90000, b/a 0.80000; Valley; bias +0.2546 pp
+  [PASS] 7: As2 0.9 measured on profile (5 % height)
+  [PASS] 7 As2 0.9: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 7 As2 0.9: Peak 2 generated area (window) = analytical  (rel. err 9.9e-08)
+  [PASS] 7 As2 0.9: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20000)
+  [PASS] 7 As2 0.9: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 7 As2 0.9: integrated areas = exact erf integrals  (dI1 -7.18e-06, dI2 1.07e-05 mAU·min)
+  [PASS] 7 As2 0.9: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.487920, gained2 0.487920, exact 0.487609)
+  [PASS] 7 As2 0.9: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 7 As2 0.9: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.2539, bias1 +0.2546 pp)
+  As2 1.0: measured As 1.00000, b/a 1.00000; Valley; bias +0.1869 pp
+  [PASS] 7: As2 1.0 measured on profile (5 % height)
+  [PASS] 7 As2 1.0: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 7 As2 1.0: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 7 As2 1.0: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20001)
+  [PASS] 7 As2 1.0: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 7 As2 1.0: integrated areas = exact erf integrals  (dI1 -6.68e-06, dI2 2.01e-06 mAU·min)
+  [PASS] 7 As2 1.0: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.326510, gained2 0.326510, exact 0.326260)
+  [PASS] 7 As2 1.0: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 7 As2 1.0: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.1862, bias1 +0.1869 pp)
+  As2 1.1: measured As 1.10000, b/a 1.20000; Valley; bias +0.1400 pp
+  [PASS] 7: As2 1.1 measured on profile (5 % height)
+  [PASS] 7 As2 1.1: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 7 As2 1.1: Peak 2 generated area (window) = analytical  (rel. err 8.0e-08)
+  [PASS] 7 As2 1.1: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20001)
+  [PASS] 7 As2 1.1: I1 + I2 = cluster area  (|diff| 1.4e-14)
+  [PASS] 7 As2 1.1: integrated areas = exact erf integrals  (dI1 -1.04e-06, dI2 -1.08e-05 mAU·min)
+  [PASS] 7 As2 1.1: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.225500, gained2 0.225500, exact 0.225302)
+  [PASS] 7 As2 1.1: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 7 As2 1.1: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.1393, bias1 +0.1400 pp)
+  As2 1.2: measured As 1.20000, b/a 1.40000; Valley; bias +0.1064 pp
+  [PASS] 7: As2 1.2 measured on profile (5 % height)
+  [PASS] 7 As2 1.2: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 7 As2 1.2: Peak 2 generated area (window) = analytical  (rel. err 1.5e-07)
+  [PASS] 7 As2 1.2: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20000)
+  [PASS] 7 As2 1.2: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 7 As2 1.2: integrated areas = exact erf integrals  (dI1 -1.38e-06, dI2 -1.69e-05 mAU·min)
+  [PASS] 7 As2 1.2: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.159997, gained2 0.159997, exact 0.159838)
+  [PASS] 7 As2 1.2: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 7 As2 1.2: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.1058, bias1 +0.1064 pp)
+  As2 1.3: measured As 1.30000, b/a 1.60000; Valley; bias +0.0819 pp
+  [PASS] 7: As2 1.3 measured on profile (5 % height)
+  [PASS] 7 As2 1.3: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 7 As2 1.3: Peak 2 generated area (window) = analytical  (rel. err 2.2e-07)
+  [PASS] 7 As2 1.3: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20002)
+  [PASS] 7 As2 1.3: I1 + I2 = cluster area  (|diff| 1.4e-14)
+  [PASS] 7 As2 1.3: integrated areas = exact erf integrals  (dI1 -5.81e-06, dI2 -1.86e-05 mAU·min)
+  [PASS] 7 As2 1.3: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.116194, gained2 0.116194, exact 0.116065)
+  [PASS] 7 As2 1.3: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 7 As2 1.3: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.0813, bias1 +0.0819 pp)
+  As2 1.4: measured As 1.40000, b/a 1.80000; Valley; bias +0.0636 pp
+  [PASS] 7: As2 1.4 measured on profile (5 % height)
+  [PASS] 7 As2 1.4: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 7 As2 1.4: Peak 2 generated area (window) = analytical  (rel. err 2.9e-07)
+  [PASS] 7 As2 1.4: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20002)
+  [PASS] 7 As2 1.4: I1 + I2 = cluster area  (|diff| 1.4e-14)
+  [PASS] 7 As2 1.4: integrated areas = exact erf integrals  (dI1 -8.57e-07, dI2 -2.99e-05 mAU·min)
+  [PASS] 7 As2 1.4: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.085982, gained2 0.085982, exact 0.085880)
+  [PASS] 7 As2 1.4: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 7 As2 1.4: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.0629, bias1 +0.0636 pp)
+
+Case: 8. Resolution 0.6 - 3.0 (P1 10 %, As2 1.0)
+  Rs 0.6: actual 0.6000; Non-integrable; bias +nan pp
+  [PASS] 8 Rs 0.6: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 8 Rs 0.6: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 0.6: actual Rs (half-height & tangent) = nominal  (nominal 0.6000, half-height 0.60000, tangent 0.60001)
+  Rs 0.8: actual 0.8000; Shoulder; bias +3.84849 pp
+  [PASS] 8 Rs 0.8: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 8 Rs 0.8: Peak 2 generated area (window) = analytical  (rel. err 3.2e-16)
+  [PASS] 8 Rs 0.8: actual Rs (half-height & tangent) = nominal  (nominal 0.8000, half-height 0.80000, tangent 0.80001)
+  [PASS] 8 Rs 0.8: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 8 Rs 0.8: integrated areas = exact erf integrals  (dI1 7.17e-05, dI2 -7.64e-05 mAU·min)
+  [PASS] 8 Rs 0.8: area lost by P1 = area gained by P2 (exact erf)  (lost1 3.993388, gained2 3.993388, exact 3.993207)
+  [PASS] 8 Rs 0.8: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 8 Rs 0.8: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +3.8478, bias1 +3.8485 pp)
+  Rs 1.0: actual 1.0000; Valley; bias +0.77706 pp
+  [PASS] 8 Rs 1.0: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 1.0: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 1.0: actual Rs (half-height & tangent) = nominal  (nominal 1.0000, half-height 1.00000, tangent 1.00001)
+  [PASS] 8 Rs 1.0: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 8 Rs 1.0: integrated areas = exact erf integrals  (dI1 9.91e-07, dI2 -5.67e-06 mAU·min)
+  [PASS] 8 Rs 1.0: area lost by P1 = area gained by P2 (exact erf)  (lost1 1.048692, gained2 1.048692, exact 1.048272)
+  [PASS] 8 Rs 1.0: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 8 Rs 1.0: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.7764, bias1 +0.7771 pp)
+  Rs 1.2: actual 1.2000; Valley; bias +0.18691 pp
+  [PASS] 8 Rs 1.2: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 8 Rs 1.2: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 1.2: actual Rs (half-height & tangent) = nominal  (nominal 1.2000, half-height 1.20000, tangent 1.20001)
+  [PASS] 8 Rs 1.2: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 8 Rs 1.2: integrated areas = exact erf integrals  (dI1 -6.68e-06, dI2 2.01e-06 mAU·min)
+  [PASS] 8 Rs 1.2: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.326510, gained2 0.326510, exact 0.326260)
+  [PASS] 8 Rs 1.2: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 8 Rs 1.2: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.1862, bias1 +0.1869 pp)
+  Rs 1.5: actual 1.5000; Valley; bias +0.02002 pp
+  [PASS] 8 Rs 1.5: Peak 1 generated area (window) = analytical  (rel. err 1.8e-16)
+  [PASS] 8 Rs 1.5: Peak 2 generated area (window) = analytical  (rel. err 1.6e-16)
+  [PASS] 8 Rs 1.5: actual Rs (half-height & tangent) = nominal  (nominal 1.5000, half-height 1.50000, tangent 1.50000)
+  [PASS] 8 Rs 1.5: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 8 Rs 1.5: integrated areas = exact erf integrals  (dI1 -1.54e-06, dI2 -3.36e-06 mAU·min)
+  [PASS] 8 Rs 1.5: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.048394, gained2 0.048394, exact 0.048327)
+  [PASS] 8 Rs 1.5: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 8 Rs 1.5: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.0194, bias1 +0.0200 pp)
+  Rs 2.0: actual 2.0000; Valley; bias +0.00092 pp
+  [PASS] 8 Rs 2.0: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 2.0: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 2.0: actual Rs (half-height & tangent) = nominal  (nominal 2.0000, half-height 2.00000, tangent 2.00002)
+  [PASS] 8 Rs 2.0: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 8 Rs 2.0: integrated areas = exact erf integrals  (dI1 -2.20e-06, dI2 -2.94e-06 mAU·min)
+  [PASS] 8 Rs 2.0: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.001050, gained2 0.001050, exact 0.001048)
+  [PASS] 8 Rs 2.0: bias = theoretical % − integrated %; bias1 = −bias2
+  Rs 2.5: actual 2.5000; Valley; bias +0.00067 pp
+  [PASS] 8 Rs 2.5: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 2.5: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 2.5: actual Rs (half-height & tangent) = nominal  (nominal 2.5000, half-height 2.50000, tangent 2.50000)
+  [PASS] 8 Rs 2.5: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 8 Rs 2.5: integrated areas = exact erf integrals  (dI1 -2.30e-06, dI2 -2.57e-06 mAU·min)
+  [PASS] 8 Rs 2.5: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.000009, gained2 0.000009, exact 0.000009)
+  [PASS] 8 Rs 2.5: bias = theoretical % − integrated %; bias1 = −bias2
+  Rs 3.0: actual 3.0000; Valley; bias +0.00066 pp
+  [PASS] 8 Rs 3.0: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 3.0: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8 Rs 3.0: actual Rs (half-height & tangent) = nominal  (nominal 3.0000, half-height 3.00000, tangent 3.00003)
+  [PASS] 8 Rs 3.0: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 8 Rs 3.0: integrated areas = exact erf integrals  (dI1 -2.30e-06, dI2 -2.81e-06 mAU·min)
+  [PASS] 8 Rs 3.0: area lost by P1 = area gained by P2 (exact erf)  (lost1 0.000000, gained2 0.000000, exact 0.000000)
+  [PASS] 8 Rs 3.0: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 8: |bias| decreases monotonically with Rs among valley integrations
+
+Case: 8b. Fixed retention times (t1 5.0, t2 5.12)
+  P1 25 %, As2 1, FWHM 0.1/0.1 min, nominal Rs 0.706 -> Shoulder; dropline 5.0170 min; integrated P1 16.9677 %; bias +8.0323 pp; P1→P2 8.6068 %, P2→P1 0.5750 %
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): Peak 1 generated area (window) = analytical  (rel. err 1.4e-16)
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): actual Rs (half-height & tangent) = nominal  (nominal 0.7064, half-height 0.70645, tangent 0.70645)
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): integrated areas = exact erf integrals  (dI1 2.56e-05, dI2 -2.96e-05 mAU·min)
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): area lost by P1 = area gained by P2 (exact erf)  (lost1 8.606792, gained2 8.606792, exact 8.606110)
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +8.0318, bias1 +8.0323 pp)
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): no valley (single maximum, scipy.signal.find_peaks)  (1 maxima)
+  [PASS] 8b. Fixed retention times (t1 5.0, t2 5.12): dropline at a local minimum of |slope| (independent np.gradient)  (|d1| at dropline 88.493 mAU/min)
+
+Case: baseline offset and noise robustness
+  [PASS] Baseline offset 50 mAU gives identical integration  (9.22294038 vs 9.22294038)
+  [PASS] noise seed 0: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] noise seed 0: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] noise seed 0: actual Rs (half-height & tangent) = nominal  (nominal 1.0000, half-height 1.00000, tangent 1.00001)
+  [PASS] noise seed 0: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] noise seed 0: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] noise seed 0: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.8558, bias1 +0.8625 pp)
+  [PASS] noise seed 1: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] noise seed 1: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] noise seed 1: actual Rs (half-height & tangent) = nominal  (nominal 1.0000, half-height 1.00000, tangent 1.00001)
+  [PASS] noise seed 1: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] noise seed 1: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] noise seed 1: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.7312, bias1 +0.7282 pp)
+  [PASS] noise seed 2: Peak 1 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] noise seed 2: Peak 2 generated area (window) = analytical  (rel. err 0.0e+00)
+  [PASS] noise seed 2: actual Rs (half-height & tangent) = nominal  (nominal 1.0000, half-height 1.00000, tangent 1.00001)
+  [PASS] noise seed 2: I1 + I2 = cluster area  (|diff| 0.0e+00)
+  [PASS] noise seed 2: bias = theoretical % − integrated %; bias1 = −bias2
+  [PASS] noise seed 2: positive net transfer P1→P2 gives positive P1 bias (underestimation)  (net transfer +0.7935, bias1 +0.8149 pp)
+  noise SD 0.5 mAU (S/N of P1 ≈ 188): 50/50 integrated, integrated P1 9.2078 ± 0.0315 % (noise-free 9.2229 %)
+  [PASS] Noise: all 50 replicates integrated, mean within 0.1 pp of noise-free
+
+Case: Monte Carlo batch engine vs interactive single-chromatogram engine
+  [PASS] Batch and single engines give identical classification
+  [PASS] Batch and single engines give identical integrated %  (max |diff| 2.0e-12 pp)
+  [PASS] Batch gain/loss identity holds  (max residual 1.4e-14)
+
+==============================================================================
+RESULT: ALL CHECKS PASSED
+Note: validation verifies numerical/mathematical consistency of the model and algorithm. It does not
+constitute experimental validation of chromatographic behaviour.
